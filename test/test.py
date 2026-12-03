@@ -3,38 +3,50 @@
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles
+from cocotb.triggers import ClockCycles, Timer
 
 
 @cocotb.test()
-async def test_project(dut):
-    dut._log.info("Start")
+async def test_cerradura(dut):
 
-    # Set the clock period to 10 us (100 KHz)
+    dut._log.info("Iniciando pruebas de la cerradura digital")
+
+    # Configurar reloj
     clock = Clock(dut.clk, 10, unit="us")
     cocotb.start_soon(clock.start())
 
-    # Reset
-    dut._log.info("Reset")
+    # Inicializar entradas
     dut.ena.value = 1
     dut.ui_in.value = 0
     dut.uio_in.value = 0
     dut.rst_n.value = 0
-    await ClockCycles(dut.clk, 10)
+
+    await ClockCycles(dut.clk, 2)
     dut.rst_n.value = 1
 
-    dut._log.info("Test project behavior")
+    # Probar todas las combinaciones
+    for codigo in range(16):
 
-    # Set the input values you want to test
-    dut.ui_in.value = 20
-    dut.uio_in.value = 30
+        for clave in range(16):
 
-    # Wait for one clock cycle to see the output values
-    await ClockCycles(dut.clk, 1)
+            dut.ui_in.value = codigo
+            dut.uio_in.value = clave
 
-    # The following assersion is just an example of how to check the output values.
-    # Change it to match the actual expected output of your module:
-    assert dut.uo_out.value == 50
+            # Esperar estabilizacion de las senales
+            await Timer(1, unit="ns")
 
-    # Keep testing the module by changing the input values, waiting for
-    # one or more clock cycles, and asserting the expected output values.
+            # Resultado esperado
+            esperado = 1 if codigo == clave else 0
+
+            # Leer salida
+            resultado = int(dut.uo_out.value)
+
+            # Comprobar funcionamiento
+            assert resultado == esperado, (
+                f"Error: codigo={codigo:04b}, "
+                f"clave={clave:04b}, "
+                f"salida={resultado}, "
+                f"esperado={esperado}"
+            )
+
+    dut._log.info("Todas las pruebas fueron exitosas")
