@@ -1,20 +1,38 @@
-<!---
+How it works
 
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
+This project implements a digital lock using Verilog.
 
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
+The system receives two 4-bit binary numbers:
 
-## How it works
+- The first number is entered through ui_in[3:0].
+- The second number is entered through uio_in[3:0].
 
-Explain how your project works
+The system compares both numbers. If both numbers are equal, the lock opens and output uo_out[0] becomes HIGH (1). If the numbers are different, the lock remains closed and the output stays LOW (0).
 
-## How to test
+The output uo_out[0] indicates the state of the digital lock.
 
-Explain how to use your project
+How to test
 
-## External hardware
+To test the digital lock:
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+1. Apply a 4-bit binary number to ui_in[3:0].
+2. Apply another 4-bit binary number to uio_in[3:0].
+3. Wait for the output to update.
+4. Check the value of uo_out[0].
+
+Expected results:
+
+- If both numbers are equal, uo_out[0] = 1 (lock open).
+- If both numbers are different, uo_out[0] = 0 (lock closed).
+
+Example:
+
+- ui_in = 0101
+- uio_in = 0101
+- Output = 1
+
+If the inputs are different, the output will be 0.
+
+External hardware
+
+No external hardware is required. The digital lock operates using the inputs and outputs provided by the Tiny Tapeout interface.
