@@ -1,7 +1,50 @@
+# Tiny Tapeout project information
 project:
-  title: "Cerradura Digital de Dos Bits"
+  title: "Cerradura Digital de Dos Numeros"
   author: "ADRIANA YAZMIN MONTES DIAZ, VIANNEY AIRAM VALENZUELA DORAME, JAAZIEL ISAAC SOTELO CORDOVA, ROBERTO BENCOMO LOZANO, GERMAN ALBERTO RODRIGUEZ SANCHEZ"
   discord: ""
-  description: "Cerradura digital que compara dos numeros binarios de 2 bits para permitir o denegar el acceso."
+  description: "Cerradura digital configurable que compara dos numeros binarios de 2 bits."
   language: "Verilog"
   clock_hz: 0
+
+  tiles: "1x1"
+
+  top_module: "tt_um_8bitadder"
+
+  source_files:
+    - "project.v"
+
+# Pinout del proyecto
+pinout:
+  # Entradas: codigo ingresado
+  ui[0]: "Codigo bit 0"
+  ui[1]: "Codigo bit 1"
+  ui[2]: "Codigo bit 2"
+  ui[3]: "Codigo bit 3"
+  ui[4]: ""
+  ui[5]: ""
+  ui[6]: ""
+  ui[7]: ""
+
+  # Salidas
+  uo[0]: "ABRIR"
+  uo[1]: ""
+  uo[2]: ""
+  uo[3]: ""
+  uo[4]: ""
+  uo[5]: ""
+  uo[6]: ""
+  uo[7]: ""
+
+  # Entradas: contraseña
+  uio[0]: "Clave bit 0"
+  uio[1]: "Clave bit 1"
+  uio[2]: "Clave bit 2"
+  uio[3]: "Clave bit 3"
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+
+# Do not change!
+yaml_version: 6
