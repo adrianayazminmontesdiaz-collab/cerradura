@@ -28,7 +28,7 @@ module tb ();
 `endif
 
   // Instancia de nuestra cerradura digital
-  tt_um_8bitadder user_project (
+  tt_um_8bitadder6 user_project (
 
 `ifdef GL_TEST
       .VPWR(VPWR),
